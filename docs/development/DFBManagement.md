@@ -111,7 +111,7 @@ ttl-validate-cb-budget             (Module) Validate DFB/reset/reconfig L1 use
 convert-ttl-to-ttkernel            (Module) Lower to TTKernel dialect
 ttkernel-insert-inits              (Module) Insert hardware init calls
 ttkernel-specialize-cores          (Module) Clone coordinate-dependent kernels
-canonicalize, cse                  (Module) Remove untaken coordinate branches
+canonicalize, cse                  (Module) Resolve coordinate-dependent control flow
 ttkernel-annotate-dfb-use          (Module) Record surviving physical DFB uses
 ```
 
