@@ -125,6 +125,11 @@ void createTTLToTTKernelPipeline(OpPassManager &pm,
   pm.addPass(createCSEPass());
   if (options.specializeCores) {
     buildTTKernelSpecializationPipeline(pm);
+  } else {
+    pm.addNestedPass<func::FuncOp>(
+        createTTKernelUnrollStaticPipeNetRecordLoops());
+    pm.addPass(createCanonicalizerPass());
+    pm.addPass(createCSEPass());
   }
   if (options.lowerToEmitC) {
     pm.addPass(createLowerAffinePass());
@@ -146,6 +151,10 @@ void buildTTLAutoSyncPipeline(OpPassManager &pm) {
 
 void buildTTKernelSpecializationPipeline(OpPassManager &pm) {
   pm.addPass(createTTKernelSpecializeCores());
+  pm.addPass(createCanonicalizerPass());
+  pm.addPass(createCSEPass());
+  pm.addNestedPass<func::FuncOp>(
+      createTTKernelUnrollStaticPipeNetRecordLoops());
   pm.addPass(createCanonicalizerPass());
   pm.addPass(createCSEPass());
   pm.addPass(createTTKernelAnnotateDFBUse());

@@ -112,12 +112,17 @@ convert-ttl-to-ttkernel            (Module) Lower to TTKernel dialect
 ttkernel-insert-inits              (Module) Insert hardware init calls
 ttkernel-specialize-cores          (Module) Clone coordinate-dependent kernels
 canonicalize, cse                  (Module) Resolve coordinate-dependent control flow
+ttkernel-unroll-static-pipenet-record-loops
+                                    (FuncOp) Unroll static local record loops
+canonicalize, cse                  (Module) Fold selected record tables
 ttkernel-annotate-dfb-use          (Module) Record surviving physical DFB uses
 ```
 
-The final three entries run only when per-core specialization is enabled.
-Annotation follows canonicalization so an eliminated branch cannot keep an
-otherwise-unused DFB live on that clone's launch node.
+Specialization and DFB-use annotation run only when per-core specialization is
+enabled. Record-loop unrolling and its cleanup run in both modes so temporary
+compiler markers do not reach code generation. Annotation follows all cleanup
+so eliminated control flow cannot keep an otherwise-unused DFB live on a
+clone's launch node.
 
 `ttl-finalize-dfb-indices` must precede
 `ttl-set-compute-kernel-config` and `ttl-annotate-cb-associations`.
